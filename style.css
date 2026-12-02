@@ -1,0 +1,428 @@
+html {
+    overflow-y: scroll;
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fcfbf7;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    background-color: #f7f7f7;
+    min-height: 150vh; /* Tạo chiều cao tối thiểu bằng 150% màn hình để kích hoạt cuộn trang */
+    display: flex;
+    flex-direction: column;
+}
+
+/*----------------------------------------------------*/
+/*navbar*/
+.navbar {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 15px;
+    border-bottom: 1px solid gray;
+    background-color: #fefdfd;
+}
+
+.navbar .title-left {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.navbar .title {
+    color: #a34931;
+    margin-left: 0px;
+}
+
+.keyboard-image{
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    margin-left: 50px;
+}
+
+.navbar .title span {
+    color: #3c5e8d;
+}
+
+/* các tiêu đề bên phải phần navbar */
+.title-left {
+    color: rgb(109, 115, 129);
+    font-size: 1rem;
+    margin-right: 50px;
+    cursor: pointer;
+}
+
+.title-left .title-Left-1 {
+    font-weight: 600;
+    margin-right: 10px;
+    position: relative;
+}
+
+/* Nuts đăng nhập*/
+.title-test {
+    display: flex;
+    /* Biến thẻ <div> cha thành Flexbox */
+    align-items: center;
+    /* Thần chú: Căn giữa ảnh và chữ theo chiều dọc */
+    gap: 10px;
+    /* Khoảng cách giữa ảnh và chữ */
+}
+
+/* CSS cho hình ảnh */
+.prefix-image {
+    width: 20px;
+    /* Kích thước ảnh */
+    height: 20px;
+    object-fit: cover;
+    /* Đảm bảo ảnh không bị méo */
+}
+
+.title-Left-3 {
+    padding: 0px 5px;
+    border: 1px solid black;
+    background-color: #3c5e8d;
+    color: white;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    transition: 0.4 ease ;
+}
+
+.title-Left-3:hover {
+    opacity: 0.7;
+    transform: scale(1.1);
+}
+
+
+/*-------------------------------------------------------*/
+
+/*content*/
+.content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 100%;
+}
+
+.content .super-title h1 {
+    background: linear-gradient(to right, #47738d, #092a64, #56289f);
+    font-size: 2.5rem;
+
+    /* 2. Cắt phần nền background vừa khít theo hình dáng của chữ */
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    /*lam mat di mau cố định ban đầu*/
+    -webkit-text-fill-color: transparent;
+
+    margin-bottom:5px ;
+}
+
+.content .super-title h1 span {
+    /* 1. Reset màu chữ đổ nền về mặc định */
+    -webkit-text-fill-color: initial; 
+    color: #4b463b; 
+}
+
+/*image for content check your speed*/
+.content .super-title .title-image {
+    width: 50px;
+    /* Kích thước ảnh */
+    height: 50px;
+    object-fit: cover;
+    /* Đảm bảo ảnh không bị méo */
+}
+
+.content .super-title p{
+    color: gray;
+    text-align: center;
+    margin-top: 0;
+}
+
+/*Language*/
+
+.content .language {
+    margin-top: 25px;
+    background: #fefffe;
+    border: 1.5px solid #b6bbce;
+    border-radius: 20px;
+    width: 85%;
+    height: 70px;
+    box-shadow: 0 0 3px 2px rgba(99, 102, 241, 0.3);
+    
+    /* CẦN THÊM: Giúp ôm khít và căn giữa mọi thứ theo chiều dọc */
+    display: flex;
+    align-items: center;
+    padding: 0 20px;        /* Khoảng cách đệm để chữ không chạm sát viền bự */
+    box-sizing: border-box; /* Giữ nguyên width 85% không bị nở ra ngoài */
+    flex-direction: row;
+}
+
+.language .contain-language {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    width: 100%;
+}
+
+.select-language {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: left;
+    gap: 15px;
+}
+
+.select-language p {
+    font-weight: 500;
+    color: #4c5664;
+    margin: 0; 
+}   
+
+.select-language .select, .contain-language .return {
+    display: flex;
+    border-radius: 15px;
+    background: #fcfbf7;
+    border: 1px solid #a8a8d0;
+    padding: 0;
+    color: #6d7381; 
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.select-language .select-1, 
+.select-language .select-2 {
+    padding: 8px 15px;       /* Đặt kích thước cố định ở đây */
+    border-radius: 12px;     /* Bo góc sẵn để khi đổi màu nó vuông vắn đẹp mắt */
+    transition: all 0.2s ease; /* Giúp đổi màu mượt mà, không bị khựng */
+}
+
+.select-language .select-1:hover, .select .select-2:hover{
+    color: black;
+}
+
+.select-language .select-1:active, .select-language .select-2:active{
+    background: #30426c;
+    border-radius: 15px;
+    color: white;
+}
+
+.contain-language .return{
+    padding: 7px 15px;
+}
+
+.contain-language .return:hover{
+    color: #30426c;
+    border-color: #30426c;
+}
+/*--------------------------------*/
+
+
+
+
+
+
+/*khoang trong*/
+.content-placeholder {
+    flex: 1;
+    height: 100px; /* Độ cao tùy chỉnh (bạn có thể tăng thêm tùy ý) */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #bbb;
+    border: 2px dashed #e0e0e0; /* Đường viền nét đứt để bạn dễ hình dung khoảng trống */
+    margin: 20px;
+    background-color: #ffffff;
+    font-size: 18px;
+}
+
+
+
+
+
+/*footer*/
+
+.footer {
+    background-color: #FAF8F5; /* Màu nền kem nhạt như trong ảnh */
+    padding: 40px 40px 20px 40px;
+    border-top: 1px solid #e8e5e0;
+    color: #555555;
+    font-size: 14px;
+    margin-top: auto;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 10px;
+}
+
+.footer-container .brand-column{
+    width: 20%;
+}
+
+.footer-column{
+    flex: 1;
+    min-height: 200px;
+}
+
+.brand-column .title {
+    color: #a34931;
+    margin-left: 0px;
+    text-transform: none; /* Không viết hoa chữ thương hiệu */
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+}
+
+.brand-column .keyboard-image{
+    width: 30px;
+    height: 30px;
+    object-fit: cover;
+    margin-left: 50px;
+}
+
+.brand-column .title span {
+    color: #3c5e8d;
+}
+
+.brand-column p{
+    line-height: 1.6;
+    color: #666666;
+}
+
+.footer-column li a{
+    color: #555555;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px; /* Khoảng cách giữa icon và chữ */
+    transition: color 0.2s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #000000;
+}
+
+/*footer bottom*/
+.footer-bottom{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 20px;
+    border-top: 1px solid #e8e5e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #888888;
+    font-size: 13px;
+}
+
+.footer-bottom a {
+    text-decoration: none;
+    color: #888888;
+}
+
+.footer-bottom-left a {
+    color: #556b2f; /* Màu xanh lá của #airender */
+    font-weight: 500;
+}
+
+.footer-bottom-right a{
+    margin: 0 5px;
+}
+
+.footer-bottom-right a:hover, .footer-bottom-left a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width:800px){
+    .footer-container{
+        flex-wrap: wrap;
+    }
+}
+
+/* ============================================================
+   BÀN PHÍM ẢO ĐƯỢC TÍCH HỢP TỪ GOODTYPING VÀO VÙNG TRỐNG
+   ============================================================ */
+.content-placeholder {
+    flex: 0 0 auto;
+    width: 85%;
+    height: auto;
+    min-height: 0;
+    margin: 20px auto 35px;
+    padding: 0;
+    display: block;
+    color: inherit;
+    border: 0;
+    background: transparent;
+    box-sizing: border-box;
+}
+
+.keyboard-container {
+    width: 100%;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 15px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.keyboard-row {
+    display: flex;
+    flex-direction: row;
+    gap: 2px;
+    margin-top: 5px;
+    width: 100%;
+}
+
+.keyboard-row .key {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(9px, 1vw, 15px);
+    border: 1px solid #adb5bd;
+    border-radius: 8px;
+    transition: background 0.1s, transform 0.1s;
+    box-sizing: border-box;
+}
+
+.key-backspace { flex: 2 !important; }
+.key-tab { flex: 1.5 !important; }
+.key-capslock { flex: 1.75 !important; }
+.key-enter { flex: 2 !important; }
+.key-shift-l, .key-shift-r { flex: 2.25 !important; }
+.key-space { flex: 7 !important; }
+
+.keyboard-row .key.active {
+    background-color: #28399d !important;
+    color: #ffffff !important;
+    border-color: #1d2b75 !important;
+    transform: scale(0.95);
+    box-shadow: inset 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+.finger-functional { background-color: #f1f3f5 !important; color: #868e96; border-color: #e9ecef !important; }
+.finger-pinky-l, .finger-pinky-r { background-color: #fff4e6 !important; color: #f76707; border-color: #ffe8cc !important; }
+.finger-ring-l, .finger-ring-r { background-color: #fff0f6 !important; color: #d6336c; border-color: #ffdeeb !important; }
+.finger-middle-l, .finger-middle-r { background-color: #edf2ff !important; color: #3b5bdb; border-color: #dbe4ff !important; }
+.finger-index-l, .finger-index-r { background-color: #e6fcf5 !important; color: #0ea5e9; border-color: #c3fae8 !important; }
+.finger-thumb { background-color: #f8f9fa !important; color: #495057; font-size: 12px !important; letter-spacing: 1px; }
+
+@media (max-width: 900px) {
+    .content-placeholder { width: 94%; overflow-x: auto; }
+    .keyboard-container { min-width: 680px; }
+}
